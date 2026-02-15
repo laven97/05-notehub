@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import css from "./App.module.css";
-import SearchBox from "../SearchBox/SeaechBox";
+import SearchBox from "../SearchBox/SearchBox";
 import { useDebouncedCallback } from "use-debounce";
 import { fetchNotes } from "../../services/noteService";
 import Pagination from "../Pagination/Pagination";
@@ -56,7 +56,7 @@ export default function App() {
       {isLoading && <p>Loading...</p>}
       {isError && <p>Error loading notes</p>}
 
-      {notes.length > 1 && <NoteList notes={notes} />}
+      {notes.length > 0 && <NoteList notes={notes} />}
 
       {isModalOpen && (
         <Modal

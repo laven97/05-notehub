@@ -1,5 +1,5 @@
 import { useQueryClient, useMutation } from "@tanstack/react-query";
-import type Note from "../../types/note";
+import type { Note } from "../../types/note";
 import css from "./NoteList.module.css";
 import { deleteNote } from "../../services/noteService";
 
@@ -31,7 +31,10 @@ export default function NoteList({ notes }: NoteListProps) {
           <p className={css.content}>{note.content}</p>
           <div className={css.footer}>
             <span className={css.tag}>{note.tag}</span>
-            <button className={css.button} onClick={() => mutation.mutate(note.id)}>
+            <button
+              className={css.button}
+              onClick={() => mutation.mutate(note.id)}
+            >
               Delete
             </button>
           </div>
